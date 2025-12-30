@@ -370,6 +370,17 @@ document.body.innerHTML = '<user-list></user-list>';`
         enableLiveAutocompletion: true
       });
 
+      // Live preview with debounce
+      let debounceTimer;
+      const DEBOUNCE_DELAY = 600; // milliseconds
+
+      editor.session.on('change', function() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          updatePreview();
+        }, DEBOUNCE_DELAY);
+      });
+
       // Load example
       function loadExample(exampleKey) {
         const code = examples[exampleKey] || examples['hello-world'];
